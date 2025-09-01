@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Sign up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-black border-b border-blue-900 fixed top-0 w-full z-50">
+    <nav class="container mx-auto flex justify-between items-center py-4 px-6">
+      <a href="./index.html"
+        class="text-2xl font-extrabold text-white hover:text-blue-500 transition hover:underline">Linksy</a>
+    </nav>
+  </header>
+
+  <!-- Main Section with Auth Forms -->
+  <main id="main" class="flex-1 flex flex-col justify-center items-center text-center px-6 pt-20">
+
+    <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight drop-shadow-lg">
+      Everything in One Tree,<br class="hidden md:block">
+      Your Digital Identity Simplified.
+    </h1>
+
+    <!-- Auth Forms Container -->
+    <section id="auth-page" class="w-full max-w-md bg-gray-900 rounded-xl p-8 shadow-lg mb-10">
+
+      <!-- Message area -->
+      <div id="message" class="text-sm text-center mb-4 h-5"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="hidden flex flex-col gap-4">
+        <h2 class="text-2xl font-bold mb-2 text-white">Welcome Back 👋</h2>
+
+        <label for="login-email" class="text-left text-sm font-medium text-gray-300">Email</label>
+        <input type="email" id="login-email" placeholder="you@example.com"
+          class="border border-gray-700 bg-gray-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required />
+
+        <div class="flex justify-between items-center">
+          <label for="login-password" class="text-sm font-medium text-gray-300">Password</label>
+          <span class="text-blue-400 text-sm cursor-pointer hover:underline" id="forgot">Forgot?</span>
+        </div>
+        <input type="password" id="login-password" placeholder="Enter your password"
+          class="border border-gray-700 bg-gray-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required />
+
+        <button type="submit" class="bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition font-semibold">
+          Login now
+        </button>
+
+        <p class="text-sm text-gray-400 text-center">
+          Don’t have an account?
+          <span class="text-blue-400 cursor-pointer hover:underline" id="show-signup">Sign up</span>
+        </p>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="flex flex-col gap-4">
+        <h2 class="text-2xl font-bold mb-2 text-white">Create Your Account 🚀</h2>
+
+        <label for="signup-email" class="text-left font-medium text-gray-300">Email</label>
+        <input type="email" id="signup-email" placeholder="you@example.com"
+          class="border border-gray-700 bg-gray-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required />
+
+        <label for="signup-password" class="text-left text-sm font-medium text-gray-300">Password</label>
+        <input type="password" id="signup-password" placeholder="Create a password"
+          class="border border-gray-700 bg-gray-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required />
+
+        <button type="submit" class="bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition font-semibold">
+          Create account
+        </button>
+
+        <p class="text-sm text-gray-400 text-center">
+          Already have an account?
+          <span class="text-blue-400 cursor-pointer hover:underline" id="show-login">Login</span>
+        </p>
+      </form>
+
+      <!-- Reset Form -->
+      <form id="reset-form" class="hidden flex flex-col gap-4">
+        <h2 class="text-2xl font-bold mb-2 text-white text-center">Reset Password 🔑</h2>
+
+        <label for="reset-email" class="text-sm font-medium text-gray-300">Enter your email</label>
+        <input type="email" id="reset-email" placeholder="you@example.com"
+          class="border border-gray-700 bg-gray-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required />
+
+        <button type="submit" class="bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition font-semibold">
+          Send Reset Link
+        </button>
+
+        <p class="text-sm text-gray-400 text-center">
+          Remembered your password?
+          <span class="text-blue-400 cursor-pointer hover:underline" id="back-to-login">Back to Login</span>
+        </p>
+      </form>
+
+    </section>
+
+    <p class="text-lg md:text-xl max-w-2xl mb-8 text-white/90">
+      Join thousands of creators, entrepreneurs, and influencers sharing all their links, socials,
+      and content in a single elegant page. Build your online presence with <span
+        class="font-semibold text-blue-500">Linksy</span>.
+    </p>
+
+  </main>
+  <section id="welcome-page" class="hidden min-h-screen flex flex-col items-center justify-center p-6">
+    <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight drop-shadow-lg">
+      Welcome home, Everything in One Tree,<br class="hidden md:block">
+      Your Digital Identity Simplified.
+    </h1>
+    <button id="logout-btn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">
+      Logout
+    </button>
+  </section>
+
+  <script>
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute("href")).scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+    });
+  </script>
+
+  <script src="auth.js" type="module"></script>
+</body>
+
+</html>
